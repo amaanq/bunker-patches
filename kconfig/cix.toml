@@ -1,0 +1,6 @@
+# The CIX P1 (Sky1) firmware describes its SCMI clocks and resets in vendor
+# CLKT and RSTL tables, which these turn into clkdev and reset lookups.
+CLK_SKY1_ACPI            = "y"
+CIX_ACPI_RESOURCE_LOOKUP = "y"
+RESET_SKY1               = "y"
+DRM_PANTHOR              = "m"

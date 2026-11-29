@@ -510,6 +510,15 @@ in
       '';
     };
 
+    cix = mkOption {
+      type = types.bool;
+      default = planLib.defaults.cix;
+      description = ''
+        CIX P1 (Sky1) support under ACPI. This adds SCMI over the CIX mailbox, the
+        firmware's clock and reset tables, and panthor on the Mali-G720.
+      '';
+    };
+
     tilegx = mkOption {
       type = types.bool;
       default = false;

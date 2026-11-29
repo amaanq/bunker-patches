@@ -26,6 +26,7 @@ let
     drivers = true;
     extras = true;
     octeon = false;
+    cix = false;
     openrgbSmbus = false;
     rust = true;
     debugInfo = false;
@@ -223,6 +224,9 @@ let
         ];
         # Cavium Octeon III ethernet patches for mips64.
         octeon = numbered "octeon" 14;
+        # CIX P1 (Sky1) SCMI, clocks and resets over ACPI, and panthor on its Mali-G720,
+        # from Armbian's cix-7.3 series.
+        cix = numbered "cix" 21;
       };
 
       # Per-version upstream/ entries + any version-specific group overrides.
@@ -366,6 +370,7 @@ let
       ++ optional cfg.extras "extras"
       ++ optional cfg.openrgbSmbus "openrgbSmbus"
       ++ optional cfg.octeon "octeon"
+      ++ optional cfg.cix "cix"
       ++ optional (cfg.rust && cfg.debugInfo) "rustBtf";
 
       lto = cfg.lto != "none";
@@ -379,6 +384,7 @@ let
       ++ optional (cfg.hardened && !cfg.debugInfo) "hardened-no-debug-info"
       ++ optional cfg.trimmed "trimmed"
       ++ optional cfg.framework "framework"
+      ++ optional cfg.cix "cix"
       ++ optional cfg.networking "networking"
       ++ optional cfg.drivers "drivers"
       ++ optional cfg.openrgbSmbus "openrgb-smbus"
